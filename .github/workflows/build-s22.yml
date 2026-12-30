@@ -26,4 +26,4 @@ jobs:
     with:
       target: aarch64-linux-android
       pack_lkm: true
-      pack_ksudinit: true
+      pack_ksuinit: true
