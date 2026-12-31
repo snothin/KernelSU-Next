@@ -1,0 +1,29 @@
+name: Build S22 UAPI 7 ksud
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-lkm-ksu:
+    uses: ./.github/workflows/ddk-lkm-ksu.yml
+    with:
+      kmi: android12-5.10
+
+  build-lkm-susfs:
+    uses: ./.github/workflows/ddk-lkm-susfs.yml
+    with:
+      kmi: android12-5.10
+
+  build-ksuinit:
+    uses: ./.github/workflows/ksuinit.yml
+
+  build-ksud:
+    needs:
+      - build-lkm-ksu
+      - build-lkm-susfs
+      - build-ksuinit
+    uses: ./.github/workflows/ksud.yml
+    with:
+      target: aarch64-linux-android
+      pack_lkm: true
+      pack_ksuinit: true
